@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>末日生存抉擇：你會怎麼選？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps (Aurora) */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Instrument Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+      --selected-ring: inset 0 0 0 2px var(--primary);
+
+      /* Shared tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-style: normal;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-style: normal;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.16;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .page-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Sequential Step Track (non-clickable, one-way) */
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .step-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .step-counter strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .step-lock-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      user-select: none;
+    }
+
+    .step-bar {
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      border: var(--hairline);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .step-node.is-done .step-bar {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .step-node.is-active .step-bar {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .step-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .step-node.is-active .step-code {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .step-node.is-done .step-code {
+      color: var(--tertiary);
+    }
+
+    /* Question Presentation */
+    .question-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
+    }
+
+    .question-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .question-scenario {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      margin: 0 0 var(--space-lg) 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    /* Options Grid */
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .option-card {
+      appearance: none;
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .option-card:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .option-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--selected-ring);
+    }
+
+    .option-marker {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-card.is-selected .option-marker {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .option-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .option-desc {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .option-card.is-selected .option-desc {
+      color: var(--on-primary-container);
+    }
+
+    /* Action Row */
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .action-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-primary {
+      appearance: none;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Right Column: Telemetry Rail */
+    .telemetry-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .metric-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      margin: 0;
+    }
+
+    .verdict-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .verdict-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .verdict-value.is-locked {
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+    }
+
+    .verdict-value.is-resolved {
+      color: var(--primary);
+    }
+
+    .status-chip {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+
+    .status-chip.is-complete {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    /* Radar Container */
+    .radar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .radar-well {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      min-height: 290px;
+      display: block;
+    }
+
+    .radar-ring {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+
+    .radar-ring-outer {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.25;
+    }
+
+    .radar-axis {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+
+    .radar-axis-label {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .radar-coord-text {
+      fill: var(--primary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .radar-sweep-group {
+      transform-origin: 160px 150px;
+      animation: radar-rotate 3.8s linear infinite;
+    }
+
+    @keyframes radar-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-pulse-ring {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.25;
+      opacity: 0.35;
+      transform-origin: 160px 150px;
+      animation: radar-ping 2.4s var(--ease-out) infinite;
+    }
+
+    @keyframes radar-ping {
+      0% { transform: scale(0.35); opacity: 0.55; }
+      100% { transform: scale(1.02); opacity: 0; }
+    }
+
+    .radar-polygon {
+      fill: color-mix(in srgb, var(--data-1) 24%, transparent);
+      stroke: var(--data-1);
+      stroke-width: 2.25;
+      stroke-linejoin: round;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+
+    .radar-dot {
+      fill: var(--tertiary);
+      stroke: var(--background);
+      stroke-width: 2;
+    }
+
+    .radar-notice {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .radar-notice-icon {
+      flex-shrink: 0;
+      color: var(--data-3);
+      margin-top: 2px;
+    }
+
+    /* Axis Breakdown Table (shown only after completion) */
+    .axis-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .axis-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .axis-tile-name {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .axis-tile-val {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Result Section */
+    .result-view {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: panel-enter var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes panel-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-hero {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .result-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .result-archetype-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .result-tagline {
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-weight: 500;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .result-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .result-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .result-block-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .result-block-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .result-block-dot.is-sage {
+      background: var(--tertiary);
+    }
+
+    .result-block-body {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .result-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .axis-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="hero-header">
+      <p class="source-note">改編自科幻小說《破碎星球》劇情</p>
+      <h1 class="page-title">末日生存法則：你會怎麼選？</h1>
+      <p class="page-lede">從彗星撞擊地球前夕到百餘年後地球磁場瀕臨崩潰，人類一再面臨生存與道德的極限兩難。請依序作答五道末日抉擇，鎖定你的生存人格原型。</p>
+    </header>
+
+    <section class="workspace-grid" aria-label="末日抉擇測驗與傾向雷達">
+      <!-- Left Primary Column: Quiz or Final Result -->
+      <div class="panel" id="primary-panel">
+        <!-- Active Quiz Container -->
+        <div id="quiz-container">
+          <div class="step-header">
+            <span class="step-counter" id="step-counter">第 <strong>01</strong> 題 / 共 05 題</span>
+            <span class="step-lock-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>單向作答，鎖定後不可回溯</span>
+            </span>
+          </div>
+
+          <div class="step-track" id="step-track" aria-label="作答進度">
+            <div class="step-node is-active"><div class="step-bar"></div><span class="step-code">Q01</span></div>
+            <div class="step-node"><div class="step-bar"></div><span class="step-code">Q02</span></div>
+            <div class="step-node"><div class="step-bar"></div><span class="step-code">Q03</span></div>
+            <div class="step-node"><div class="step-bar"></div><span class="step-code">Q04</span></div>
+            <div class="step-node"><div class="step-bar"></div><span class="step-code">Q05</span></div>
+          </div>
+
+          <p class="question-kicker" id="question-kicker">情境 01</p>
+          <h2 class="question-title" id="question-title"></h2>
+          <p class="question-scenario" id="question-scenario"></p>
+
+          <div class="options-list" id="options-list" role="radiogroup" aria-labelledby="question-title"></div>
+
+          <div class="quiz-actions">
+            <span class="action-hint" id="action-hint">請選擇一項行動方針以推進模擬</span>
+            <button type="button" class="btn-primary" id="next-btn" onclick="handleNextStep()" disabled>
+              <span id="next-btn-label">鎖定抉擇，進入下一題</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Final Result Container (Only 人格側寫 & 對應原著) -->
+        <div id="result-container" class="result-view hidden">
+          <div class="result-hero">
+            <p class="result-eyebrow">生存人格原型鎖定完成</p>
+            <h2 class="result-archetype-title" id="result-title"></h2>
+            <p class="result-tagline" id="result-tagline"></p>
+          </div>
+
+          <div class="result-cards">
+            <article class="result-block">
+              <h3 class="result-block-heading">
+                <span class="result-block-dot" aria-hidden="true"></span>
+                <span>人格側寫</span>
+              </h3>
+              <p class="result-block-body" id="result-profile"></p>
+            </article>
+
+            <article class="result-block">
+              <h3 class="result-block-heading">
+                <span class="result-block-dot is-sage" aria-hidden="true"></span>
+                <span>對應原著</span>
+              </h3>
+              <p class="result-block-body" id="result-lore"></p>
+            </article>
+          </div>
+
+          <div class="result-footer">
+            <span class="action-hint">右側雷達圖已展開完整傾向座標</span>
+            <button type="button" class="btn-secondary" id="reset-btn" onclick="handleReset(this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>重新進行測驗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Telemetry Rail: Verdict + Radar -->
+      <aside class="telemetry-rail" aria-label="系統診斷與雷達分析">
+        <div class="panel metric-card">
+          <p class="data-label">鑑定結果</p>
+          <div class="verdict-row">
+            <p class="verdict-value is-locked" id="verdict-value">N/A</p>
+            <span class="status-chip" id="verdict-chip">探測鎖定中</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="radar-header">
+            <h2 class="radar-title">生存傾向雷達圖</h2>
+            <span class="status-chip" id="radar-chip">持續掃描中</span>
+          </div>
+
+          <div class="well radar-well">
+            <svg class="radar-svg" viewBox="0 0 320 300" role="img" aria-label="生存傾向雷達圖">
+              <defs>
+                <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="var(--primary)" stop-opacity="0"></stop>
+                  <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.34"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Concentric Diamond Rings (25%, 50%, 75%, 100%) -->
+              <polygon class="radar-ring" points="160,127.5 182.5,150 160,172.5 137.5,150"></polygon>
+              <polygon class="radar-ring" points="160,105 205,150 160,195 115,150"></polygon>
+              <polygon class="radar-ring" points="160,82.5 227.5,150 160,217.5 92.5,150"></polygon>
+              <polygon class="radar-ring-outer" points="160,60 250,150 160,240 70,150"></polygon>
+
+              <!-- Reference Circles for Scanner Precision -->
+              <circle class="radar-ring" cx="160" cy="150" r="45"></circle>
+              <circle class="radar-ring" cx="160" cy="150" r="90"></circle>
+
+              <!-- Axes -->
+              <line class="radar-axis" x1="160" y1="54" x2="160" y2="246"></line>
+              <line class="radar-axis" x1="64" y1="150" x2="256" y2="150"></line>
+
+              <!-- Axis Labels -->
+              <text class="radar-axis-label" x="160" y="34" text-anchor="middle">功利算計</text>
+              <text class="radar-axis-label" x="266" y="154" text-anchor="start">實戰突圍</text>
+              <text class="radar-axis-label" x="160" y="268" text-anchor="middle">守護部族</text>
+              <text class="radar-axis-label" x="54" y="154" text-anchor="end">良知破局</text>
+
+              <!-- Active Scanning Beam (visible during quiz) -->
+              <g id="radar-scanner-layer">
+                <circle class="radar-pulse-ring" cx="160" cy="150" r="88"></circle>
+                <g class="radar-sweep-group">
+                  <path d="M160,150 L160,60 A90,90 0 0,1 238,105 Z" fill="url(#radarSweepGrad)"></path>
+                  <line x1="160" y1="150" x2="160" y2="60" stroke="var(--primary)" stroke-width="1.75" stroke-opacity="0.85"></line>
+                </g>
+                <circle cx="160" cy="150" r="4" fill="var(--primary)"></circle>
+              </g>
+
+              <!-- Final Plotted Coordinate Layer (hidden until all 5 answered) -->
+              <g id="radar-result-layer" class="hidden">
+                <polygon id="radar-polygon" class="radar-polygon" points="160,150 160,150 160,150 160,150"></polygon>
+                <circle id="dot-top" class="radar-dot" cx="160" cy="150" r="4.5"></circle>
+                <circle id="dot-right" class="radar-dot" cx="160" cy="150" r="4.5"></circle>
+                <circle id="dot-bottom" class="radar-dot" cx="160" cy="150" r="4.5"></circle>
+                <circle id="dot-left" class="radar-dot" cx="160" cy="150" r="4.5"></circle>
+
+                <text id="coord-top" class="radar-coord-text" x="160" y="48" text-anchor="middle"></text>
+                <text id="coord-right" class="radar-coord-text" x="266" y="170" text-anchor="start"></text>
+                <text id="coord-bottom" class="radar-coord-text" x="160" y="284" text-anchor="middle"></text>
+                <text id="coord-left" class="radar-coord-text" x="54" y="170" text-anchor="end"></text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="radar-notice" id="radar-notice">
+            <svg class="radar-notice-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="radar-notice-text">為避免中途數值干擾直覺判斷，系統已暫時鎖定座標偏移。完成全部5道題目後，將展開完整座標與原型鑑定。</span>
+          </div>
+
+          <div class="axis-summary-grid hidden" id="axis-summary-grid">
+            <div class="axis-tile">
+              <span class="axis-tile-name">功利算計</span>
+              <span class="axis-tile-val" id="val-utilitarian">0%</span>
+            </div>
+            <div class="axis-tile">
+              <span class="axis-tile-name">實戰突圍</span>
+              <span class="axis-tile-val" id="val-tactical">0%</span>
+            </div>
+            <div class="axis-tile">
+              <span class="axis-tile-name">守護部族</span>
+              <span class="axis-tile-val" id="val-guardian">0%</span>
+            </div>
+            <div class="axis-tile">
+              <span class="axis-tile-name">良知破局</span>
+              <span class="axis-tile-val" id="val-conscience">0%</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        code: `情境 01`,
+        title: `生存正義 vs. 秩序分配`,
+        scenario: `時間回到彗星撞擊地球前夕，太空城僅能容納三百萬人，而地表十八座避難所絕大多數注定毀滅。面對幾乎所有人即將化為灰燼的絕境，你的選擇是？`,
+        options: [
+          {
+            key: `A`,
+            desc: `按照文明延續價值篩選登艦者，確保人類技術火種不在滅絕中斷裂。`,
+            scores: { utilitarian: 3, guardian: 0, tactical: 1, conscience: 0 }
+          },
+          {
+            key: `B`,
+            desc: `以武力為部族奪取避難所，拒絕被動接受死亡判決，就算踏過屍山血海也要讓親人活下去。`,
+            scores: { utilitarian: 0, guardian: 3, tactical: 1, conscience: 0 }
+          },
+          {
+            key: `C`,
+            desc: `不依賴高層承諾，就地組織防禦並爭取實戰優勢。`,
+            scores: { utilitarian: 0, guardian: 1, tactical: 3, conscience: 0 }
+          },
+          {
+            key: `D`,
+            desc: `反對暗箱揀選少數特權，公開撤離名單，主張所有人類都應享有平等知情權與求生機會。`,
+            scores: { utilitarian: 0, guardian: 0, tactical: 1, conscience: 3 }
+          }
+        ]
+      },
+      {
+        code: `情境 02`,
+        title: `母星未來 vs. 當代活人`,
+        scenario: `彗星撞擊一百多年後，地球磁場逐漸失效，太空城決定啟動「地球穿刺計畫」，準備在地下引爆十億噸級氫彈以重啟地球磁場。然而，模擬證實震波將會撕裂斷層，活埋地下坎布拉達與川西基地近百萬名活人。`,
+        options: [
+          {
+            key: `A`,
+            desc: `若地球失去大氣層將徹底死去，與其全滅不如忍痛換取母星重生，堅持按原訂計畫執行穿刺。`,
+            scores: { utilitarian: 3, guardian: 0, tactical: 0, conscience: 0 }
+          },
+          {
+            key: `B`,
+            desc: `沒有族人存活的星球毫無意義，為保護家園，將不惜一切代價摧毀地針。`,
+            scores: { utilitarian: 0, guardian: 3, tactical: 1, conscience: 0 }
+          },
+          {
+            key: `C`,
+            desc: `搶先控制基地並握緊談判籌碼，逼使高層正視地面部隊的生存底線。`,
+            scores: { utilitarian: 1, guardian: 1, tactical: 3, conscience: 0 }
+          },
+          {
+            key: `D`,
+            desc: `揭露模擬數據並推動立法保護地球居民，提案暫緩穿刺計畫，拒絕將活人當作可忽略成本。`,
+            scores: { utilitarian: 0, guardian: 0, tactical: 0, conscience: 3 }
+          }
+        ]
+      },
+      {
+        code: `情境 03`,
+        title: `少數火種 vs. 全族突圍`,
+        scenario: `穿刺行動悄然提前，高層私下開出僅容百人撤離太空城的秘密名單，同時動員地面軍隊清剿前線。手握戰場主動權與關鍵機密的你，下一步會怎麼走？`,
+        options: [
+          {
+            key: `A`,
+            desc: `採納百人撤離名單保全精英，帶走核心指揮與技術人員已是最佳止損選擇。`,
+            scores: { utilitarian: 3, guardian: 0, tactical: 0, conscience: 0 }
+          },
+          {
+            key: `B`,
+            desc: `集結全部族人挖掘秘道全力突圍，寧可戰死前線也不獨自逃生。`,
+            scores: { utilitarian: 0, guardian: 3, tactical: 1, conscience: 0 }
+          },
+          {
+            key: `C`,
+            desc: `看清背叛後果斷打破陣營對立，聯合川西與坎布拉達力量奪下基地。`,
+            scores: { utilitarian: 0, guardian: 1, tactical: 3, conscience: 0 }
+          },
+          {
+            key: `D`,
+            desc: `運用機器人與外部通訊把地面現狀傳回軌道，阻止高層單方面屠殺。`,
+            scores: { utilitarian: 0, guardian: 0, tactical: 0, conscience: 3 }
+          }
+        ]
+      },
+      {
+        code: `情境 04`,
+        title: `玉石俱焚 vs. 理性博弈`,
+        scenario: `突襲成功奪下基地與關鍵設備「地針」，但外圍已被敵軍重兵包圍、隨時可能遭到毀滅打擊。面對談判桌上的巨大劣勢，你的底牌是什麼？`,
+        options: [
+          {
+            key: `A`,
+            desc: `排除任何破壞地針的風險，並切斷外部通訊維持決策穩定、不受干擾。`,
+            scores: { utilitarian: 3, guardian: 0, tactical: 1, conscience: 0 }
+          },
+          {
+            key: `B`,
+            desc: `以引爆地針作為最終威懾，讓軌道居民直面真實的代價與鮮血，證明地球人擁有不可忽視的尊嚴。`,
+            scores: { utilitarian: 0, guardian: 3, tactical: 1, conscience: 0 }
+          },
+          {
+            key: `C`,
+            desc: `布防要點，一方面架設炸藥守住地針庫，另一方面帶著人質進艙交涉換取轉機。`,
+            scores: { utilitarian: 1, guardian: 1, tactical: 3, conscience: 0 }
+          },
+          {
+            key: `D`,
+            desc: `放下武器走上中央廣場進行全域直播，把地球人存亡交給全體公民良知。`,
+            scores: { utilitarian: 0, guardian: 0, tactical: 0, conscience: 3 }
+          }
+        ]
+      },
+      {
+        code: `情境 05`,
+        title: `特權安全區 vs. 末日方舟`,
+        scenario: `真相廣播震撼了太空城，評議會被迫暫緩穿刺並啟動大轉移。然而地球磁場紊亂比預期惡化得更快，地針必須在兩週內啟動。此刻仍有近四十萬名地球人來不及升空，只能登上海上巨型「方舟」，在兩百公尺高的滅世巨浪與火山海嘯中賭命求生。憑藉你的身分與貢獻，你擁有絕對安全的太空城席位。`,
+        options: [
+          {
+            key: `A`,
+            desc: `留駐太空城統籌，保留管理戰力，並等待百年後地球穩定再重返家園。`,
+            scores: { utilitarian: 3, guardian: 0, tactical: 0, conscience: 0 }
+          },
+          {
+            key: `B`,
+            desc: `不屈服於外來規則，貫徹一生守護家園與族人尊嚴的誓言直到終點。`,
+            scores: { utilitarian: 0, guardian: 3, tactical: 0, conscience: 0 }
+          },
+          {
+            key: `C`,
+            desc: `放棄安全的太空身分，選擇進入末日方舟與同胞共進退。`,
+            scores: { utilitarian: 0, guardian: 1, tactical: 3, conscience: 1 }
+          },
+          {
+            key: `D`,
+            desc: `陪伴尚未撤離的民眾到最後，兌現不放棄任何一個地球人的承諾。`,
+            scores: { utilitarian: 0, guardian: 0, tactical: 1, conscience: 3 }
+          }
+        ]
+      }
+    ];
+
+    const ARCHETYPES = {
+      utilitarian: {
+        name: `冷酷的功利算計者`,
+        tagline: `「當所有人都註定沉沒，唯有理性精算能守住最後的文明火種。」`,
+        profile: `面對近乎無解的末日方程式，你習慣抽離個人情緒，以群體延續機率作為唯一決策標準。你深信制度、技術與長遠存續高於眼前的道德掙扎，即使必須背負冷血的罵名，也願意親手承擔捨棄少數、換取未來的殘酷決斷。`,
+        lore: `對應原著中的太空城治理委員會主席索斯利爾，以及接納百人撤離名單的川西陸將軍。為了讓「地球穿刺計畫」重啟地球磁場，索斯利爾寧可封鎖乙太網並下令摧毀坎布拉達，將百萬名地面居民視為不得不付出的系統成本。`
+      },
+      guardian: {
+        name: `決絕的部落守護者`,
+        tagline: `「沒有親人與族人的未來毫無意義，我們只憑自己的雙手活下去。」`,
+        profile: `對你而言，忠誠與歸屬永遠大於抽象的宏大理想。面對高高在上的剝奪與不公，你絕不坐以待斃，甚至具備玉石俱焚的決心。只要能為身後的家園與同胞撕開一線生機，你願意化身利刃，承擔所有的鮮血與罪名。`,
+        lore: `對應原著中的坎布拉達領袖馬爾斯與先知彌爾斯特。從黑光堡受盡歧視的邊境守衛，到掌握盾構機與神符的救世主，馬爾斯看清太空城並未為坎布拉達留活路後，立刻帶領族人以死相搏，用最直接的威懾捍衛生存權利。`
+      },
+      tactical: {
+        name: `抗命突圍的實戰派`,
+        tagline: `「真正能信賴的不是高層條約，而是握在手裡的籌碼與並肩的袍澤。」`,
+        profile: `你務實、警覺且極具行動力，從不迷信空洞的口號或單方面承諾。在既定規則保護不了人民時，你敢於果斷抗命並打破陣營成見，透過談判與現場布局在死局中創造轉機，同時始終拒絕獨自躲進特權安全區。`,
+        lore: `對應原著中的川西第一特種兵大隊隊長吳明。長年與東非人血戰的他，在得知地球穿刺計畫會毀滅川西基地與背叛真相後，立刻說服特戰隊與昔日宿敵馬爾斯聯手奪取一號基地，最後更放棄太空城身分，執意登上生死未卜的末日方舟。`
+      },
+      conscience: {
+        name: `喚醒良知的破局者`,
+        tagline: `「我拒絕把活生生的人類視為數據代價，真相必須交給所有人共同裁決。」`,
+        profile: `你拒絕接受「總有人必須被犧牲」的既定劇本。即便身處權力壓迫與資訊封鎖的高牆之中，你仍選擇揭露真相並捍衛弱勢者的尊嚴，相信透明溝通與集體良知能夠擊碎非黑即白的殘酷邏輯，為世界爭取第三條路。`,
+        lore: `對應原著中的穿刺計畫首席研究員特麗莎，以及突破主腦封鎖的參謀機器人阿特拉斯。特麗莎打破父親索斯利爾編織的理想幻象，冒死協助馬爾斯發起全城演說促成五十年大轉移，並在最後關頭親赴一號基地陪伴地球人登船。`
+      }
+    };
+
+    const APP_STATE = {
+      currentStep: 0,
+      selectedOption: null,
+      answers: [],
+      completed: false
+    };
+
+    let resetArmedTimer = null;
+
+    function getMaxPossibleScores() {
+      const totals = { utilitarian: 0, guardian: 0, tactical: 0, conscience: 0 };
+      QUESTIONS.forEach((q) => {
+        const best = { utilitarian: 0, guardian: 0, tactical: 0, conscience: 0 };
+        q.options.forEach((opt) => {
+          Object.keys(best).forEach((axis) => {
+            if (opt.scores[axis] > best[axis]) best[axis] = opt.scores[axis];
+          });
+        });
+        Object.keys(totals).forEach((axis) => {
+          totals[axis] += best[axis];
+        });
+      });
+      return totals;
+    }
+
+    function computeResults() {
+      const raw = { utilitarian: 0, guardian: 0, tactical: 0, conscience: 0 };
+      APP_STATE.answers.forEach((optIdx, qIdx) => {
+        const q = QUESTIONS[qIdx];
+        if (!q || !q.options[optIdx]) return;
+        const s = q.options[optIdx].scores;
+        raw.utilitarian += s.utilitarian;
+        raw.guardian += s.guardian;
+        raw.tactical += s.tactical;
+        raw.conscience += s.conscience;
+      });
+
+      const maxes = getMaxPossibleScores();
+      const pct = {
+        utilitarian: Math.round((raw.utilitarian / Math.max(1, maxes.utilitarian)) * 100),
+        guardian: Math.round((raw.guardian / Math.max(1, maxes.guardian)) * 100),
+        tactical: Math.round((raw.tactical / Math.max(1, maxes.tactical)) * 100),
+        conscience: Math.round((raw.conscience / Math.max(1, maxes.conscience)) * 100)
+      };
+
+      const order = [`conscience`, `tactical`, `guardian`, `utilitarian`];
+      let winner = order[0];
+      let topScore = -1;
+      order.forEach((key) => {
+        if (raw[key] > topScore) {
+          topScore = raw[key];
+          winner = key;
+        }
+      });
+
+      return { raw, pct, winner };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            currentStep: APP_STATE.currentStep,
+            answers: APP_STATE.answers,
+            completed: APP_STATE.completed
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function selectOption(index) {
+      if (APP_STATE.completed) return;
+      APP_STATE.selectedOption = index;
+      const cards = document.querySelectorAll(`.option-card`);
+      cards.forEach((card, idx) => {
+        const isSelected = idx === index;
+        card.classList.toggle(`is-selected`, isSelected);
+        card.setAttribute(`aria-checked`, isSelected ? `true` : `false`);
+      });
+
+      const nextBtn = document.getElementById(`next-btn`);
+      if (nextBtn) nextBtn.disabled = false;
+
+      const hint = document.getElementById(`action-hint`);
+      if (hint) {
+        hint.textContent = APP_STATE.currentStep === QUESTIONS.length - 1
+          ? `已選擇最終立場，點擊按鈕即可展開原型鑑定`
+          : `已鎖定本題傾向，點擊按鈕前往下一道情境`;
+      }
+    }
+
+    async function handleNextStep() {
+      if (APP_STATE.completed || APP_STATE.selectedOption === null) return;
+
+      APP_STATE.answers[APP_STATE.currentStep] = APP_STATE.selectedOption;
+      APP_STATE.selectedOption = null;
+
+      if (APP_STATE.currentStep < QUESTIONS.length - 1) {
+        APP_STATE.currentStep += 1;
+      } else {
+        APP_STATE.completed = true;
+      }
+
+      await persistState();
+      renderView();
+    }
+
+    async function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const label = btn.querySelector(`span`);
+        if (label) label.textContent = `再次點擊確認重新測驗`;
+        if (resetArmedTimer) clearTimeout(resetArmedTimer);
+        resetArmedTimer = setTimeout(() => {
+          btn.dataset.armed = `false`;
+          const inner = btn.querySelector(`span`);
+          if (inner) inner.textContent = `重新進行測驗`;
+        }, 3500);
+        return;
+      }
+
+      if (resetArmedTimer) clearTimeout(resetArmedTimer);
+      btn.dataset.armed = `false`;
+      const label = btn.querySelector(`span`);
+      if (label) label.textContent = `重新進行測驗`;
+
+      APP_STATE.currentStep = 0;
+      APP_STATE.selectedOption = null;
+      APP_STATE.answers = [];
+      APP_STATE.completed = false;
+
+      await persistState();
+      renderView();
+    }
+
+    function renderQuizQuestion() {
+      const q = QUESTIONS[APP_STATE.currentStep];
+      if (!q) return;
+
+      const counterEl = document.getElementById(`step-counter`);
+      if (counterEl) {
+        const num = String(APP_STATE.currentStep + 1).padStart(2, `0`);
+        counterEl.innerHTML = `第 <strong>${num}</strong> 題 / 共 05 題`;
+      }
+
+      const nodes = document.querySelectorAll(`#step-track .step-node`);
+      nodes.forEach((node, idx) => {
+        node.classList.remove(`is-done`, `is-active`);
+        if (idx < APP_STATE.currentStep) node.classList.add(`is-done`);
+        if (idx === APP_STATE.currentStep) node.classList.add(`is-active`);
+      });
+
+      const kickerEl = document.getElementById(`question-kicker`);
+      if (kickerEl) kickerEl.textContent = q.code;
+
+      const titleEl = document.getElementById(`question-title`);
+      if (titleEl) titleEl.textContent = q.title;
+
+      const scenarioEl = document.getElementById(`question-scenario`);
+      if (scenarioEl) scenarioEl.textContent = q.scenario;
+
+      const optionsEl = document.getElementById(`options-list`);
+      if (optionsEl) {
+        optionsEl.innerHTML = ``;
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-card`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, `false`);
+          btn.onclick = function() { selectOption(idx); };
+
+          const marker = document.createElement(`span`);
+          marker.className = `option-marker`;
+          marker.textContent = opt.key;
+
+          const content = document.createElement(`span`);
+          content.className = `option-content`;
+
+          const optTitle = document.createElement(`strong`);
+          optTitle.className = `option-title`;
+          optTitle.textContent = opt.title;
+
+          const optDesc = document.createElement(`span`);
+          optDesc.className = `option-desc`;
+          optDesc.textContent = opt.desc;
+
+          content.appendChild(optTitle);
+          content.appendChild(optDesc);
+          btn.appendChild(marker);
+          btn.appendChild(content);
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      const nextBtn = document.getElementById(`next-btn`);
+      if (nextBtn) nextBtn.disabled = true;
+
+      const nextBtnLabel = document.getElementById(`next-btn-label`);
+      if (nextBtnLabel) {
+        nextBtnLabel.textContent = APP_STATE.currentStep === QUESTIONS.length - 1
+          ? `鎖定最終抉擇，展開原型鑑定`
+          : `鎖定抉擇，進入下一題`;
+      }
+
+      const hintEl = document.getElementById(`action-hint`);
+      if (hintEl) hintEl.textContent = `請選擇一項行動方針以推進模擬`;
+    }
+
+    function renderTelemetry() {
+      const verdictVal = document.getElementById(`verdict-value`);
+      const verdictChip = document.getElementById(`verdict-chip`);
+      const radarChip = document.getElementById(`radar-chip`);
+      const scannerLayer = document.getElementById(`radar-scanner-layer`);
+      const resultLayer = document.getElementById(`radar-result-layer`);
+      const noticeBox = document.getElementById(`radar-notice`);
+      const noticeText = document.getElementById(`radar-notice-text`);
+      const axisGrid = document.getElementById(`axis-summary-grid`);
+
+      if (!APP_STATE.completed) {
+        if (verdictVal) {
+          verdictVal.textContent = `N/A`;
+          verdictVal.className = `verdict-value is-locked`;
+        }
+        if (verdictChip) {
+          const remaining = QUESTIONS.length - APP_STATE.currentStep;
+          verdictChip.textContent = `尚餘 ${remaining} 題`;
+          verdictChip.className = `status-chip`;
+        }
+        if (radarChip) {
+          radarChip.textContent = `持續掃描中`;
+          radarChip.className = `status-chip`;
+        }
+        if (scannerLayer) scannerLayer.classList.remove(`hidden`);
+        if (resultLayer) resultLayer.classList.add(`hidden`);
+        if (noticeBox) noticeBox.classList.remove(`hidden`);
+        if (noticeText) {
+          noticeText.textContent = `為避免中途數值干擾直覺判斷，系統已暫時鎖定座標偏移。完成全部 5 道題目後，將展開完整座標與原型鑑定。`;
+        }
+        if (axisGrid) axisGrid.classList.add(`hidden`);
+        return;
+      }
+
+      const { pct, winner } = computeResults();
+      const archetype = ARCHETYPES[winner];
+
+      if (verdictVal && archetype) {
+        verdictVal.textContent = archetype.name;
+        verdictVal.className = `verdict-value is-resolved`;
+      }
+      if (verdictChip) {
+        verdictChip.textContent = `原型已鎖定`;
+        verdictChip.className = `status-chip is-complete`;
+      }
+      if (radarChip) {
+        radarChip.textContent = `座標已展開`;
+        radarChip.className = `status-chip is-complete`;
+      }
+      if (scannerLayer) scannerLayer.classList.add(`hidden`);
+      if (resultLayer) resultLayer.classList.remove(`hidden`);
+      if (noticeBox) noticeBox.classList.add(`hidden`);
+      if (axisGrid) axisGrid.classList.remove(`hidden`);
+
+      // Plot 4-axis diamond radar coordinates (Center 160, 150; max radius 90; min radius 16 for legibility)
+      const cx = 160;
+      const cy = 150;
+      const maxR = 90;
+      const scaleR = (val) => Math.max(14, (val / 100) * maxR);
+
+      const topY = cy - scaleR(pct.utilitarian);
+      const rightX = cx + scaleR(pct.tactical);
+      const bottomY = cy + scaleR(pct.guardian);
+      const leftX = cx - scaleR(pct.conscience);
+
+      const poly = document.getElementById(`radar-polygon`);
+      if (poly) {
+        poly.setAttribute(`points`, `${cx},${topY} ${rightX},${cy} ${cx},${bottomY} ${leftX},${cy}`);
+      }
+
+      const dotTop = document.getElementById(`dot-top`);
+      const dotRight = document.getElementById(`dot-right`);
+      const dotBottom = document.getElementById(`dot-bottom`);
+      const dotLeft = document.getElementById(`dot-left`);
+      if (dotTop) { dotTop.setAttribute(`cx`, cx); dotTop.setAttribute(`cy`, topY); }
+      if (dotRight) { dotRight.setAttribute(`cx`, rightX); dotRight.setAttribute(`cy`, cy); }
+      if (dotBottom) { dotBottom.setAttribute(`cx`, cx); dotBottom.setAttribute(`cy`, bottomY); }
+      if (dotLeft) { dotLeft.setAttribute(`cx`, leftX); dotLeft.setAttribute(`cy`, cy); }
+
+      const cTop = document.getElementById(`coord-top`);
+      const cRight = document.getElementById(`coord-right`);
+      const cBottom = document.getElementById(`coord-bottom`);
+      const cLeft = document.getElementById(`coord-left`);
+      if (cTop) cTop.textContent = `${pct.utilitarian}%`;
+      if (cRight) cRight.textContent = `${pct.tactical}%`;
+      if (cBottom) cBottom.textContent = `${pct.guardian}%`;
+      if (cLeft) cLeft.textContent = `${pct.conscience}%`;
+
+      const uTile = document.getElementById(`val-utilitarian`);
+      const tTile = document.getElementById(`val-tactical`);
+      const gTile = document.getElementById(`val-guardian`);
+      const cTile = document.getElementById(`val-conscience`);
+      if (uTile) uTile.textContent = `${pct.utilitarian}%`;
+      if (tTile) tTile.textContent = `${pct.tactical}%`;
+      if (gTile) gTile.textContent = `${pct.guardian}%`;
+      if (cTile) cTile.textContent = `${pct.conscience}%`;
+    }
+
+    function renderFinalResult() {
+      const { winner } = computeResults();
+      const archetype = ARCHETYPES[winner];
+      if (!archetype) return;
+
+      const titleEl = document.getElementById(`result-title`);
+      const taglineEl = document.getElementById(`result-tagline`);
+      const profileEl = document.getElementById(`result-profile`);
+      const loreEl = document.getElementById(`result-lore`);
+
+      if (titleEl) titleEl.textContent = archetype.name;
+      if (taglineEl) taglineEl.textContent = archetype.tagline;
+      if (profileEl) profileEl.textContent = archetype.profile;
+      if (loreEl) loreEl.textContent = archetype.lore;
+    }
+
+    function renderView() {
+      const quizEl = document.getElementById(`quiz-container`);
+      const resultEl = document.getElementById(`result-container`);
+
+      if (APP_STATE.completed) {
+        if (quizEl) quizEl.classList.add(`hidden`);
+        if (resultEl) resultEl.classList.remove(`hidden`);
+        renderFinalResult();
+      } else {
+        if (resultEl) resultEl.classList.add(`hidden`);
+        if (quizEl) quizEl.classList.remove(`hidden`);
+        renderQuizQuestion();
+      }
+
+      renderTelemetry();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.answers)) {
+              APP_STATE.answers = saved.answers.slice(0, QUESTIONS.length);
+            }
+            if (typeof saved.completed === `boolean`) {
+              APP_STATE.completed = saved.completed && APP_STATE.answers.length === QUESTIONS.length;
+            }
+            if (typeof saved.currentStep === `number` && !APP_STATE.completed) {
+              const clamped = Math.max(0, Math.min(QUESTIONS.length - 1, saved.currentStep));
+              APP_STATE.currentStep = clamped;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to clean initial state
+      }
+
+      renderView();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore outside host frame
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
